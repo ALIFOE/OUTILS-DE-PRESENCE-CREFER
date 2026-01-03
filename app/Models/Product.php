@@ -1,0 +1,28 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Product extends Model
+{
+    use HasFactory, SoftDeletes;
+
+    protected $table = 'eg_products';
+
+    protected $fillable = [
+        'name',
+        'description',
+        'thumbnail',
+        'price',
+        'images',
+        'is_active',
+    ];
+
+    protected $casts = [
+        'images' => 'array',
+        'is_active' => 'boolean',
+    ];
+}
