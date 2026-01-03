@@ -1,3 +1,15 @@
+@php
+    use App\Helpers\LayoutHelper;
+    
+    // Determine the correct layout based on user role
+    $layout = LayoutHelper::getLayout();
+    
+    // If not the current app layout, extend the appropriate layout
+    if ($layout !== 'layouts.app') {
+        // We need to use the correct layout
+    }
+@endphp
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>

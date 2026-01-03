@@ -33,7 +33,7 @@ class AttendancePolicy
 
         // Students can view their own attendance
         if ($user->role === 'student') {
-            return $attendance->profile_id === $user->profile->id ?? false;
+            return $attendance->target_id === $user->profile->id ?? false;
         }
 
         return false;

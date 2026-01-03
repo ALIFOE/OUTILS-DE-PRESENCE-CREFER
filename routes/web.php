@@ -20,6 +20,8 @@ use App\Http\Controllers\InternshipController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StudentEventController;
 use App\Http\Controllers\ProfileAcademicYearController;
+use App\Http\Controllers\ImportStudentController;
+use App\Http\Controllers\AttendanceManagementController;
 
 /*
 |--------------------------------------------------------------------------
@@ -66,6 +68,13 @@ Route::middleware(['auth'])->group(function () {
     // Students Management
     Route::resource('students', StudentController::class);
     
+    // Import Students (Admin only)
+    Route::middleware('admin')->group(function () {
+        Route::get('/admin/import-students', [ImportStudentController::class, 'showForm'])->name('admin.import-students');
+        Route::post('/admin/import-students', [ImportStudentController::class, 'import'])->name('admin.import-students-process');
+        Route::get('/admin/download-template', [ImportStudentController::class, 'downloadTemplate'])->name('admin.download-template');
+    });
+    
     // Courses Management
     Route::resource('courses', CourseController::class);
     Route::post('courses/{course}/enroll', [CourseController::class, 'enrollStudent'])->name('courses.enroll');
@@ -99,6 +108,13 @@ Route::middleware(['auth'])->group(function () {
     Route::resource('attendances', AttendanceController::class);
     Route::resource('permissions', PermissionController::class);
     
+    // ====== GESTION HIERARCHIQUE DES PRÉSENCES ======
+    Route::get('/attendance/select-year', [AttendanceManagementController::class, 'selectYear'])->name('attendance.select-year');
+    Route::post('/attendance/select-filiere', [AttendanceManagementController::class, 'selectFiliere'])->name('attendance.select-filiere');
+    Route::post('/attendance/view-courses', [AttendanceManagementController::class, 'viewCourses'])->name('attendance.view-courses');
+    Route::get('/attendance/view-course/{courseId}', [AttendanceManagementController::class, 'viewCourse'])->name('attendance.view-course');
+    Route::post('/attendance/record/{courseId}', [AttendanceManagementController::class, 'recordAttendance'])->name('attendance.record');
+    
     // ====== GESTION DES ÉVÉNEMENTS ======
     Route::resource('student-events', StudentEventController::class);
     
@@ -116,6 +132,21 @@ Route::middleware(['auth', 'teacher'])->group(function () {
     Route::get('/teacher/courses/{courseId}', [TeacherController::class, 'showCourse'])->name('teacher.course-detail');
     Route::post('/teacher/sessions/{sessionId}/attendance', [TeacherController::class, 'markAttendance'])->name('teacher.mark-attendance');
     Route::get('/teacher/courses/{courseId}/attendance-report', [TeacherController::class, 'attendanceReport'])->name('teacher.attendance-report');
+    
+    // Teacher additional routes
+    Route::get('/teacher/grades', function() { return view('teacher.grades'); })->name('teacher.grades');
+    Route::get('/teacher/students', function() { return view('teacher.students'); })->name('teacher.students');
+    Route::get('/teacher/materials', function() { return view('teacher.materials'); })->name('teacher.materials');
+});
+
+// Student routes
+Route::middleware(['auth', 'student'])->group(function () {
+    Route::get('/student/courses', function() { return view('student.courses'); })->name('student.courses');
+    Route::get('/student/attendance', function() { return view('student.attendance'); })->name('student.attendance');
+    Route::get('/student/grades', function() { return view('student.grades'); })->name('student.grades');
+    Route::get('/student/schedule', function() { return view('student.schedule'); })->name('student.schedule');
+    Route::get('/student/internships', [InternshipController::class, 'index'])->name('student.internships');
+    Route::get('/student/announcements', function() { return view('student.announcements'); })->name('student.announcements');
 });
 
 require __DIR__.'/auth.php';
