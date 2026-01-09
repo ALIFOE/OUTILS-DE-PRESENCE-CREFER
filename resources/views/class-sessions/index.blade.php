@@ -1,69 +1,71 @@
-@extends('layouts.app')
+@extends('layouts.admin')
+@section('title', 'Séances de Classe')
 
 @section('content')
-<div class="container mx-auto px-4 py-8">
-    <div class="flex justify-between items-center mb-8">
-        <h1 class="text-3xl font-bold text-gray-800">Gestion des Séances de Classe</h1>
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h1>Gestion des Séances de Classe</h1>
+    </div>
+    <div class="col-md-6 text-end">
         @can('create', App\Models\ClassSession::class)
-            <a href="{{ route('class-sessions.create') }}" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">
-                + Nouvelle Séance
-            </a>
+            <a href="{{ route('class-sessions.create') }}" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Nouvelle Séance</a>
         @endcan
     </div>
-
-    @if ($message = Session::get('success'))
-        <div class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
-            {{ $message }}
-        </div>
-    @endif
-
-    @if ($classSessions->isEmpty())
-        <div class="text-center py-8">
-            <p class="text-gray-500 text-lg">Aucune séance trouvée. <a href="{{ route('class-sessions.create') }}" class="text-blue-500 hover:underline">Créer la première</a></p>
-        </div>
-    @else
-        <div class="overflow-x-auto bg-white rounded-lg shadow">
-            <table class="min-w-full divide-y divide-gray-200">
-                <thead class="bg-gray-50">
-                    <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Cours</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Heure</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Salle</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Statut</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                    </tr>
-                </thead>
-                <tbody class="bg-white divide-y divide-gray-200">
-                    @foreach ($classSessions as $session)
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ $session->course->name ?? 'N/A' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $session->date->format('d/m/Y') ?? 'N/A' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $session->hour->time_slot ?? 'N/A' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $session->classroom->name ?? 'N/A' }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">
-                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
-                                    @if ($session->status === 'completed') bg-green-100 text-green-800
-                                    @elseif ($session->status === 'pending') bg-yellow-100 text-yellow-800
-                                    @else bg-blue-100 text-blue-800
-                                    @endif">
-                                    {{ $session->status }}
-                                </span>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                <a href="{{ route('class-sessions.show', $session->id) }}" class="text-blue-600 hover:text-blue-900">Voir</a>
-                                <a href="{{ route('class-sessions.edit', $session->id) }}" class="ml-3 text-yellow-600 hover:text-yellow-900">Éditer</a>
-                                <form method="POST" action="{{ route('class-sessions.destroy', $session->id) }}" class="inline">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit" class="ml-3 text-red-600 hover:text-red-900" onclick="return confirm('Êtes-vous sûr ?')">Supprimer</button>
-                                </form>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
-    @endif
 </div>
+
+@if ($message = Session::get('success'))
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle"></i> {{ $message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+@endif
+
+@if ($classSessions->isEmpty())
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> Aucune séance trouvée. <a href="{{ route('class-sessions.create') }}" class="alert-link">Créer la première</a>
+    </div>
+@else
+    <div class="table-responsive">
+        <table class="table table-hover">
+            <thead class="table-light">
+                <tr>
+                    <th>Cours</th>
+                    <th>Date</th>
+                    <th>Heure</th>
+                    <th>Salle</th>
+                    <th>Statut</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($classSessions as $session)
+                    <tr>
+                        <td>{{ $session->course->name ?? 'N/A' }}</td>
+                        <td>{{ $session->date->format('d/m/Y') ?? 'N/A' }}</td>
+                        <td>{{ $session->hour->time_slot ?? 'N/A' }}</td>
+                        <td>{{ $session->classroom->name ?? 'N/A' }}</td>
+                        <td>
+                            <span class="badge
+                                @if ($session->status === 'completed') bg-success
+                                @elseif ($session->status === 'pending') bg-warning
+                                @else bg-info
+                                @endif">
+                                {{ $session->status }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ route('class-sessions.show', $session->id) }}" class="btn btn-info btn-sm"><i class="bi bi-eye"></i></a>
+                            <a href="{{ route('class-sessions.edit', $session->id) }}" class="btn btn-warning btn-sm"><i class="bi bi-pencil"></i></a>
+                            <form method="POST" action="{{ route('class-sessions.destroy', $session->id) }}" class="d-inline">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Êtes-vous sûr ?')"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+@endif
 @endsection

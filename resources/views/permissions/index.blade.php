@@ -1,70 +1,98 @@
-@extends('layouts.app')
+@extends('layouts.admin')
+
+@section('title', 'Gestion des Permissions')
 
 @section('content')
-<div class="container mx-auto px-4 py-8">
-    <div class="flex justify-between items-center mb-8">
-        <h1 class="text-3xl font-bold text-gray-800">Gestion des Permissions</h1>
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h1>Gestion des Permissions</h1>
+    </div>
+    <div class="col-md-6 text-end">
         @can('create', App\Models\Permission::class)
-            <a href="{{ route('permissions.create') }}" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">
-                + Nouvelle Permission
+            <a href="{{ route('permissions.create') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Nouvelle Permission
             </a>
         @endcan
     </div>
-
-    @if ($message = Session::get('success'))
-        <div class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded">
-            {{ $message }}
-        </div>
-    @endif
-
-    @if ($permissions->isEmpty())
-        <div class="text-center py-8">
-            <p class="text-gray-500 text-lg">Aucune permission trouvée. <a href="{{ route('permissions.create') }}" class="text-blue-500 hover:underline">Créer la première</a></p>
-        </div>
-    @else
-        <div class="overflow-x-auto bg-white rounded-lg shadow">
-            <table class="min-w-full divide-y divide-gray-200">
-                <thead class="bg-gray-50">
-                    <tr>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Titre</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Début</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Fin</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Jours</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Active</th>
-                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                    </tr>
-                </thead>
-                <tbody class="bg-white divide-y divide-gray-200">
-                    @foreach ($permissions as $permission)
-                        <tr class="hover:bg-gray-50">
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ $permission->title }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $permission->start_date }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $permission->end_date }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $permission->number_of_days }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm">
-                                <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full {{ $permission->is_active ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800' }}">
-                                    {{ $permission->is_active ? 'Oui' : 'Non' }}
-                                </span>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                @can('view', $permission)
-                                    <a href="{{ route('permissions.show', $permission->id) }}" class="text-blue-600 hover:text-blue-900">Voir</a>
-                                @endcan
-                                @can('update', $permission)
-                                    <a href="{{ route('permissions.edit', $permission->id) }}" class="ml-3 text-yellow-600 hover:text-yellow-900">Éditer</a>
-                                @endcan
-                                @can('delete', $permission)
-                                    <form method="POST" action="{{ route('permissions.destroy', $permission->id) }}" class="inline">
-                                        @csrf
-                                        @method('DELETE')
-                                    <button type="submit" class="ml-3 text-red-600 hover:text-red-900" onclick="return confirm('Êtes-vous sûr ?')">Supprimer</button>
-                                </form>
-                            </td>
-                        </tr>
-                    @endforeach
-                </tbody>
-            </table>
-        </div>
-    @endif
 </div>
+
+@if ($message = Session::get('success'))
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="bi bi-check-circle"></i> {{ $message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+@endif
+
+@if ($permissions->isEmpty())
+    <div class="alert alert-info">
+        <i class="bi bi-info-circle"></i> Aucune permission trouvée. 
+        <a href="{{ route('permissions.create') }}" class="alert-link">Créer la première</a>
+    </div>
+@else
+    <div class="card">
+        <div class="card-header bg-light">
+            <strong><i class="bi bi-list-ul"></i> Total: {{ $permissions->count() }} permission(s)</strong>
+        </div>
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Titre</th>
+                            <th>Début</th>
+                            <th>Fin</th>
+                            <th>Jours</th>
+                            <th>Active</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($permissions as $permission)
+                            <tr>
+                                <td>
+                                    <strong>{{ $permission->title }}</strong>
+                                </td>
+                                <td>
+                                    <small class="text-muted">{{ $permission->start_date }}</small>
+                                </td>
+                                <td>
+                                    <small class="text-muted">{{ $permission->end_date }}</small>
+                                </td>
+                                <td>
+                                    <small class="text-muted">{{ $permission->number_of_days }}</small>
+                                </td>
+                                <td>
+                                    <span class="badge {{ $permission->is_active ? 'bg-success' : 'bg-secondary' }}">
+                                        {{ $permission->is_active ? 'Oui' : 'Non' }}
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    @can('view', $permission)
+                                        <a href="{{ route('permissions.show', $permission->id) }}" class="btn btn-sm btn-info" title="Voir">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
+                                    @endcan
+                                    @can('update', $permission)
+                                        <a href="{{ route('permissions.edit', $permission->id) }}" class="btn btn-sm btn-warning" title="Modifier">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                    @endcan
+                                    @can('delete', $permission)
+                                        <form method="POST" action="{{ route('permissions.destroy', $permission->id) }}" class="d-inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-danger" title="Supprimer" onclick="return confirm('Êtes-vous sûr ?')">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    @endcan
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+@endif
 @endsection

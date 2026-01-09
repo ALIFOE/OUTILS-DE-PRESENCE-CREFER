@@ -1,17 +1,24 @@
-@extends('layouts.app')
+@extends('layouts.admin')
+
+@section('title', $student->full_name)
 
 @section('content')
-<div class="container py-5">
-    <div class="row mb-4">
-        <div class="col-md-6">
-            <h1>{{ $student->full_name }}</h1>
-        </div>
-        <div class="col-md-6 text-end">
-            <a href="{{ route('students.edit', $student) }}" class="btn btn-warning">Éditer</a>
-            <a href="{{ route('attendance.student-report', $student) }}" class="btn btn-info">Rapport Présence</a>
-            <a href="{{ route('students.index') }}" class="btn btn-secondary">Retour</a>
-        </div>
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h1>{{ $student->full_name }}</h1>
     </div>
+    <div class="col-md-6 text-end">
+        <a href="{{ route('students.edit', $student) }}" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Éditer
+        </a>
+        <a href="{{ route('attendance.student-report', $student) }}" class="btn btn-info">
+            <i class="bi bi-graph-up"></i> Rapport Présence
+        </a>
+        <a href="{{ route('students.index') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Retour
+        </a>
+    </div>
+</div>
 
     <div class="row">
         <div class="col-md-8">

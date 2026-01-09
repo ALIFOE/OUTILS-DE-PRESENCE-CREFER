@@ -1,68 +1,88 @@
-@extends('layouts.app')
+@extends('layouts.admin')
+@section('title', 'Détail Présence')
 
 @section('content')
-<div class="container mx-auto px-4 py-8">
-    <div class="max-w-2xl mx-auto">
-        <div class="flex justify-between items-center mb-8">
-            <h1 class="text-3xl font-bold text-gray-800">Présence de {{ $attendance->profile->first_name ?? 'N/A' }} {{ $attendance->profile->last_name ?? 'N/A' }}</h1>
-            <div class="space-x-2">
-                <a href="{{ route('attendances.edit', $attendance->id) }}" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded">Éditer</a>
-                <a href="{{ route('attendances.index') }}" class="bg-gray-400 hover:bg-gray-500 text-white font-bold py-2 px-4 rounded">Retour</a>
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h1>Présence de {{ $attendance->profile->first_name ?? 'N/A' }} {{ $attendance->profile->last_name ?? 'N/A' }}</h1>
+    </div>
+    <div class="col-md-6 text-end">
+        @can('update', $attendance)
+            <a href="{{ route('attendances.edit', $attendance->id) }}" class="btn btn-warning"><i class="bi bi-pencil"></i> Éditer</a>
+        @endcan
+        <a href="{{ route('attendances.index') }}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h5 class="text-muted">Date</h5>
+                        <p class="lead">{{ $attendance->date->format('d/m/Y') }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-muted">Statut</h5>
+                        <p class="lead">
+                            <span class="badge 
+                                @if ($attendance->status === 'present') bg-success
+                                @elseif ($attendance->status === 'absent') bg-danger
+                                @else bg-warning
+                                @endif">
+                                {{ $attendance->status }}
+                            </span>
+                        </p>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <h5 class="text-muted">Heure</h5>
+                        <p class="lead">{{ $attendance->hour->time_slot ?? 'N/A' }}</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-muted">Cours</h5>
+                        <p class="lead">{{ $attendance->course->name ?? 'N/A' }}</p>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-md-12">
+                        <h5 class="text-muted">Pratique</h5>
+                        <p class="lead">{{ $attendance->practice->name ?? 'N/A' }}</p>
+                    </div>
+                </div>
             </div>
         </div>
 
-        <div class="bg-white rounded-lg shadow p-8">
-            <div class="grid grid-cols-2 gap-8">
-                <div>
-                    <p class="text-gray-600 text-sm uppercase font-semibold">Date</p>
-                    <p class="text-gray-800 text-lg mt-1">{{ $attendance->date->format('d/m/Y') }}</p>
-                </div>
-                <div>
-                    <p class="text-gray-600 text-sm uppercase font-semibold">Statut</p>
-                    <p class="text-gray-800 text-lg mt-1">
-                        <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
-                            @if ($attendance->status === 'present') bg-green-100 text-green-800
-                            @elseif ($attendance->status === 'absent') bg-red-100 text-red-800
-                            @else bg-yellow-100 text-yellow-800
-                            @endif">
-                            {{ $attendance->status }}
-                        </span>
-                    </p>
-                </div>
-                <div>
-                    <p class="text-gray-600 text-sm uppercase font-semibold">Heure</p>
-                    <p class="text-gray-800 text-lg mt-1">{{ $attendance->hour->time_slot ?? 'N/A' }}</p>
-                </div>
-                <div>
-                    <p class="text-gray-600 text-sm uppercase font-semibold">Cours</p>
-                    <p class="text-gray-800 text-lg mt-1">{{ $attendance->course->name ?? 'N/A' }}</p>
-                </div>
-                <div>
-                    <p class="text-gray-600 text-sm uppercase font-semibold">Pratique</p>
-                    <p class="text-gray-800 text-lg mt-1">{{ $attendance->practice->name ?? 'N/A' }}</p>
-                </div>
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Observations</h5>
             </div>
-
-            <div class="mt-8">
-                <p class="text-gray-600 text-sm uppercase font-semibold">Observations</p>
-                <p class="text-gray-800 text-lg mt-1">{{ $attendance->observations ?? 'Non définie' }}</p>
+            <div class="card-body">
+                <p>{{ $attendance->observations ?? 'Non définie' }}</p>
             </div>
+        </div>
 
-            <div class="mt-8">
-                <p class="text-gray-600 text-sm uppercase font-semibold">Créée le</p>
-                <p class="text-gray-800 text-lg mt-1">{{ $attendance->created_at->format('d/m/Y H:i') }}</p>
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Informations</h5>
             </div>
+            <div class="card-body">
+                <p class="text-muted">Créée le: {{ $attendance->created_at->format('d/m/Y H:i') }}</p>
+                <p class="text-muted">Modifiée le: {{ $attendance->updated_at->format('d/m/Y H:i') }}</p>
+            </div>
+        </div>
 
-            <div class="mt-8 pt-8 border-t">
-                <form method="POST" action="{{ route('attendances.destroy', $attendance->id) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette présence ?');">
+        @can('delete', $attendance)
+            <div class="alert alert-danger mt-4">
+                <form method="POST" action="{{ route('attendances.destroy', $attendance->id) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette présence ?');" class="d-inline">
                     @csrf
                     @method('DELETE')
-                    <button type="submit" class="bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded">
-                        Supprimer
-                    </button>
+                    <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Supprimer</button>
                 </form>
             </div>
-        </div>
+        @endcan
     </div>
 </div>
 @endsection

@@ -1,26 +1,26 @@
-@extends('layouts.app')
+@extends('layouts.admin')
+
+@section('title', 'Import d\'Étudiants')
 
 @section('content')
-<div class="container-fluid px-4">
-    <!-- Header -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h1 class="h3 text-dark fw-bold">
-                <i class="fas fa-file-upload me-2"></i>Import d'Étudiants
-            </h1>
-            <p class="text-muted">Importez une liste d'étudiants via fichier Excel ou CSV</p>
-        </div>
-        <a href="{{ route('students.index') }}" class="btn btn-outline-secondary">
-            <i class="fas fa-arrow-left me-1"></i>Retour
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h1>Import d'Étudiants</h1>
+        <p class="text-muted">Importez une liste d'étudiants via fichier Excel ou CSV</p>
+    </div>
+    <div class="col-md-6 text-end">
+        <a href="{{ route('students.index') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Retour
         </a>
     </div>
+</div>
 
     <div class="row">
         <div class="col-lg-8">
             <!-- Info Card -->
-            <div class="card border-0 shadow-sm mb-4 bg-light">
+            <div class="card mb-4">
                 <div class="card-body">
-                    <h6 class="fw-bold mb-2"><i class="fas fa-info-circle text-info me-2"></i>Informations</h6>
+                    <h6 class="fw-bold mb-2"><i class="bi bi-info-circle text-info me-2"></i>Informations</h6>
                     <ul class="small mb-0">
                         <li>Sélectionnez une salle et un cycle</li>
                         <li>Téléchargez le modèle Excel pour voir le format attendu</li>
@@ -32,14 +32,14 @@
             </div>
 
             <!-- Import Form -->
-            <div class="card border-0 shadow-sm mb-4">
-                <div class="card-header bg-light border-bottom">
-                    <h5 class="mb-0">Formulaire d'Import</h5>
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-file-text"></i> Formulaire d'Import</h5>
                 </div>
                 <div class="card-body">
                     @if ($errors->any())
                         <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            <h6 class="mb-2"><i class="fas fa-exclamation-circle me-1"></i>Erreurs trouvées:</h6>
+                            <h6 class="mb-2"><i class="bi bi-exclamation-circle me-1"></i>Erreurs trouvées:</h6>
                             <ul class="mb-0">
                                 @foreach ($errors->all() as $error)
                                     <li>{{ $error }}</li>
@@ -101,7 +101,7 @@
                                 <input type="file" class="form-control @error('file') is-invalid @enderror" 
                                        id="file" name="file" accept=".xlsx,.xls,.csv" required>
                                 <span class="input-group-text">
-                                    <i class="fas fa-file-upload"></i>
+                                    <i class="bi bi-file-earmark-arrow-up"></i>
                                 </span>
                             </div>
                             <small class="text-muted d-block mt-2">
@@ -114,11 +114,11 @@
 
                         <!-- Submit Buttons -->
                         <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                            <a href="{{ route('admin.download-template') }}" class="btn btn-outline-info">
-                                <i class="fas fa-download me-1"></i>Télécharger le Modèle
+                            <a href="{{ route('admin.download-template') }}" class="btn btn-info">
+                                <i class="bi bi-download me-1"></i>Télécharger le Modèle
                             </a>
                             <button type="submit" class="btn btn-primary">
-                                <i class="fas fa-upload me-1"></i>Importer les Étudiants
+                                <i class="bi bi-upload me-1"></i>Importer les Étudiants
                             </button>
                         </div>
                     </form>
@@ -128,9 +128,9 @@
 
         <!-- Sidebar: Template Info -->
         <div class="col-lg-4">
-            <div class="card border-0 shadow-sm mb-4">
-                <div class="card-header bg-light border-bottom">
-                    <h5 class="mb-0">Format du Fichier</h5>
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-file-earmark"></i> Format du Fichier</h5>
                 </div>
                 <div class="card-body">
                     <p class="small mb-3">Votre fichier Excel doit contenir les colonnes suivantes dans cet ordre:</p>
@@ -182,9 +182,9 @@
             </div>
 
             <!-- Example -->
-            <div class="card border-0 shadow-sm">
-                <div class="card-header bg-light border-bottom">
-                    <h5 class="mb-0">Exemple</h5>
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="bi bi-eyeglasses"></i> Exemple</h5>
                 </div>
                 <div class="card-body">
                     <table class="table table-sm small">
@@ -222,27 +222,27 @@
     @if(session('results'))
         <div class="row mt-4">
             <div class="col-12">
-                <div class="card border-0 shadow-sm">
-                    <div class="card-header bg-light border-bottom">
-                        <h5 class="mb-0">Résultats de l'Import</h5>
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="bi bi-graph-up"></i> Résultats de l'Import</h5>
                     </div>
                     <div class="card-body">
                         <div class="row mb-3">
                             <div class="col-md-4">
                                 <div class="alert alert-success mb-0">
-                                    <h6 class="mb-1"><i class="fas fa-check-circle me-1"></i>Succès</h6>
+                                    <h6 class="mb-1"><i class="bi bi-check-circle me-1"></i>Succès</h6>
                                     <h4 class="mb-0">{{ session('results')['success'] }}</h4>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="alert alert-danger mb-0">
-                                    <h6 class="mb-1"><i class="fas fa-times-circle me-1"></i>Erreurs</h6>
+                                    <h6 class="mb-1"><i class="bi bi-x-circle me-1"></i>Erreurs</h6>
                                     <h4 class="mb-0">{{ session('results')['failed'] }}</h4>
                                 </div>
                             </div>
                             <div class="col-md-4">
                                 <div class="alert alert-info mb-0">
-                                    <h6 class="mb-1"><i class="fas fa-file me-1"></i>Total</h6>
+                                    <h6 class="mb-1"><i class="bi bi-file-earmark me-1"></i>Total</h6>
                                     <h4 class="mb-0">{{ session('results')['success'] + session('results')['failed'] }}</h4>
                                 </div>
                             </div>
@@ -250,7 +250,7 @@
 
                         @if(session('results')['errors'])
                             <div class="mt-3">
-                                <h6 class="fw-bold mb-2">Détails des Erreurs:</h6>
+                                <h6 class="fw-bold mb-2"><i class="bi bi-exclamation-triangle"></i> Détails des Erreurs:</h6>
                                 <div class="table-responsive">
                                     <table class="table table-sm table-hover">
                                         <thead class="table-light">

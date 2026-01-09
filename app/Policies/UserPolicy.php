@@ -79,4 +79,12 @@ class UserPolicy
     {
         return $user->role === 'admin' && $user->id !== $model->id;
     }
+
+    /**
+     * Determine if the user can manage other users (admins and teachers).
+     */
+    public function manage(User $user): bool
+    {
+        return $user->role === 'admin';
+    }
 }

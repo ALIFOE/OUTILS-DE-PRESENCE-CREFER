@@ -108,6 +108,11 @@
                             </a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link {{ Route::currentRouteName() === 'admin.import-students' ? 'active' : '' }}" href="{{ route('admin.import-students') }}">
+                                <i class="bi bi-file-earmark-arrow-up"></i> Importer Étudiants
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link {{ in_array(Route::currentRouteName(), ['courses.index', 'courses.create', 'courses.edit']) ? 'active' : '' }}" href="{{ route('courses.index') }}">
                                 <i class="bi bi-book"></i> Cours
                             </a>

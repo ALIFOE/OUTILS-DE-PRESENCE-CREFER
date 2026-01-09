@@ -1,15 +1,21 @@
-@extends('layouts.app')
+@extends('layouts.admin')
+
+@section('title', $permission->title)
 
 @section('content')
-<div class="container mx-auto px-4 py-8">
-    <div class="max-w-4xl mx-auto">
-        <div class="flex justify-between items-center mb-8">
-            <h1 class="text-3xl font-bold text-gray-800">{{ $permission->title }}</h1>
-            <div class="space-x-2">
-                <a href="{{ route('permissions.edit', $permission->id) }}" class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-2 px-4 rounded">Éditer</a>
-                <a href="{{ route('permissions.index') }}" class="bg-gray-400 hover:bg-gray-500 text-white font-bold py-2 px-4 rounded">Retour</a>
-            </div>
-        </div>
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h1>{{ $permission->title }}</h1>
+    </div>
+    <div class="col-md-6 text-end">
+        <a href="{{ route('permissions.edit', $permission->id) }}" class="btn btn-warning">
+            <i class="bi bi-pencil"></i> Éditer
+        </a>
+        <a href="{{ route('permissions.index') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Retour
+        </a>
+    </div>
+</div>
 
         <div class="bg-white rounded-lg shadow p-8">
             <div class="grid grid-cols-2 gap-8">

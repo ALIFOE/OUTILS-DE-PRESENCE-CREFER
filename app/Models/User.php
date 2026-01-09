@@ -70,6 +70,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Vérifier si l'utilisateur est un étudiant
+     */
+    public function isStudent()
+    {
+        return $this->role === 'student';
+    }
+
+    /**
      * Send the password reset notification.
      */
     public function sendPasswordResetNotification($token)

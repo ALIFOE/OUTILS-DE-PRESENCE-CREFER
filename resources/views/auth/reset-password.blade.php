@@ -1,20 +1,20 @@
-@extends('layouts.app')
+@extends('layouts.auth')
 
 @section('content')
 <div class="container mt-5">
     <div class="row justify-content-center">
         <div class="col-md-6">
             <div class="card shadow-lg border-0">
-                <div class="card-header bg-gradient bg-info text-white">
+                <div class="card-header bg-info text-white">
                     <div class="d-flex align-items-center">
-                        <i class="fas fa-lock me-2"></i>
+                        <i class="bi bi-lock me-2"></i>
                         <h5 class="mb-0">Réinitialiser le Mot de Passe</h5>
                     </div>
                 </div>
                 <div class="card-body p-4">
                     @if ($errors->any())
                         <div class="alert alert-danger alert-dismissible fade show" role="alert">
-                            <strong><i class="fas fa-exclamation-circle me-2"></i>Erreur!</strong>
+                            <strong><i class="bi bi-exclamation-circle me-2"></i>Erreur!</strong>
                             <ul class="mb-0 mt-2">
                                 @foreach ($errors->all() as $error)
                                     <li>{{ $error }}</li>
@@ -25,7 +25,7 @@
                     @endif
 
                     <p class="text-muted mb-4">
-                        <i class="fas fa-info-circle me-2"></i>
+                        <i class="bi bi-info-circle me-2"></i>
                         Entrez votre nouvelle mot de passe ci-dessous.
                     </p>
 
@@ -36,7 +36,7 @@
 
                         <div class="mb-3">
                             <label for="email" class="form-label fw-bold">
-                                <i class="fas fa-envelope me-2 text-info"></i>Email
+                                <i class="bi bi-envelope me-2 text-info"></i>Email
                             </label>
                             <input type="email" 
                                    class="form-control form-control-lg @error('email') is-invalid @enderror" 
@@ -52,7 +52,7 @@
 
                         <div class="mb-3">
                             <label for="password" class="form-label fw-bold">
-                                <i class="fas fa-key me-2 text-info"></i>Nouveau Mot de Passe
+                                <i class="bi bi-key me-2 text-info"></i>Nouveau Mot de Passe
                             </label>
                             <input type="password" 
                                    class="form-control form-control-lg @error('password') is-invalid @enderror" 
@@ -70,7 +70,7 @@
 
                         <div class="mb-4">
                             <label for="password_confirmation" class="form-label fw-bold">
-                                <i class="fas fa-check-circle me-2 text-info"></i>Confirmer le Mot de Passe
+                                <i class="bi bi-check-circle me-2 text-info"></i>Confirmer le Mot de Passe
                             </label>
                             <input type="password" 
                                    class="form-control form-control-lg @error('password_confirmation') is-invalid @enderror" 
@@ -84,7 +84,7 @@
                         </div>
 
                         <button type="submit" class="btn btn-info btn-lg w-100 fw-bold">
-                            <i class="fas fa-save me-2"></i>Réinitialiser le Mot de Passe
+                            <i class="bi bi-download me-2"></i>Réinitialiser le Mot de Passe
                         </button>
                     </form>
 
@@ -92,7 +92,7 @@
 
                     <div class="text-center">
                         <a href="{{ route('login') }}" class="text-decoration-none">
-                            <i class="fas fa-arrow-left me-2"></i>Retour à la Connexion
+                            <i class="bi bi-arrow-left me-2"></i>Retour à la Connexion
                         </a>
                     </div>
                 </div>
@@ -100,10 +100,4 @@
         </div>
     </div>
 </div>
-
-<style>
-    .bg-gradient {
-        background: linear-gradient(135deg, #0dcaf0 0%, #0d99ff 100%);
-    }
-</style>
 @endsection

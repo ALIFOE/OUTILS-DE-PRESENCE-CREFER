@@ -1,78 +1,88 @@
-@extends('layouts.app')
+@extends('layouts.admin')
+@section('title', 'Nouveau Stage')
 
 @section('content')
-<div class="container mx-auto px-4 py-8">
-    <div class="max-w-4xl mx-auto">
-        <h1 class="text-3xl font-bold text-gray-800 mb-8">Créer un Nouveau Stage</h1>
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h1>Créer un Nouveau Stage</h1>
+    </div>
+    <div class="col-md-6 text-end">
+        <a href="{{ route('internships.index') }}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
+    </div>
+</div>
 
-        @if ($errors->any())
-            <div class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+<div class="row">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-body">
+                @if ($errors->any())
+                    <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                        <i class="bi bi-exclamation-circle"></i> <strong>Erreurs:</strong>
+                        <ul class="mb-0 mt-2">
+                            @foreach ($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                @endif
+
+                <form action="{{ route('internships.store') }}" method="POST">
+                    @csrf
+
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Titre du Stage</label>
+                        <input type="text" id="title" name="title" value="{{ old('title') }}" class="form-control @error('title') is-invalid @enderror" required>
+                        @error('title')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="company" class="form-label">Entreprise</label>
+                            <input type="text" id="company" name="company" value="{{ old('company') }}" class="form-control @error('company') is-invalid @enderror">
+                            @error('company')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="place" class="form-label">Lieu</label>
+                            <input type="text" id="place" name="place" value="{{ old('place') }}" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label for="startDate" class="form-label">Date de Début</label>
+                            <input type="date" id="startDate" name="startDate" value="{{ old('startDate') }}" class="form-control">
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="endDate" class="form-label">Date de Fin</label>
+                            <input type="date" id="endDate" name="endDate" value="{{ old('endDate') }}" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="duration" class="form-label">Durée</label>
+                        <input type="text" id="duration" name="duration" value="{{ old('duration') }}" placeholder="Ex: 3 mois" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Description</label>
+                        <textarea id="description" name="description" rows="4" class="form-control">{{ old('description') }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="report" class="form-label">Rapport</label>
+                        <textarea id="report" name="report" rows="4" class="form-control">{{ old('report') }}</textarea>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-plus-circle"></i> Créer</button>
+                        <a href="{{ route('internships.index') }}" class="btn btn-secondary"><i class="bi bi-x-circle"></i> Annuler</a>
+                    </div>
+                </form>
             </div>
-        @endif
-
-        <form action="{{ route('internships.store') }}" method="POST" class="bg-white rounded-lg shadow p-8">
-            @csrf
-
-            <div class="mb-6">
-                <label for="title" class="block text-gray-700 text-sm font-bold mb-2">Titre du Stage</label>
-                <input type="text" id="title" name="title" value="{{ old('title') }}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 @error('title') border-red-500 @enderror" required>
-                @error('title') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-            </div>
-
-            <div class="grid grid-cols-2 gap-6">
-                <div>
-                    <label for="company" class="block text-gray-700 text-sm font-bold mb-2">Entreprise</label>
-                    <input type="text" id="company" name="company" value="{{ old('company') }}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500 @error('company') border-red-500 @enderror">
-                    @error('company') <span class="text-red-500 text-sm">{{ $message }}</span> @enderror
-                </div>
-
-                <div>
-                    <label for="place" class="block text-gray-700 text-sm font-bold mb-2">Lieu</label>
-                    <input type="text" id="place" name="place" value="{{ old('place') }}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
-                </div>
-
-                <div>
-                    <label for="startDate" class="block text-gray-700 text-sm font-bold mb-2">Date de Début</label>
-                    <input type="date" id="startDate" name="startDate" value="{{ old('startDate') }}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
-                </div>
-
-                <div>
-                    <label for="endDate" class="block text-gray-700 text-sm font-bold mb-2">Date de Fin</label>
-                    <input type="date" id="endDate" name="endDate" value="{{ old('endDate') }}" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
-                </div>
-
-                <div>
-                    <label for="duration" class="block text-gray-700 text-sm font-bold mb-2">Durée</label>
-                    <input type="text" id="duration" name="duration" value="{{ old('duration') }}" placeholder="Ex: 3 mois" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 gap-6 mt-6">
-                <div>
-                    <label for="description" class="block text-gray-700 text-sm font-bold mb-2">Description</label>
-                    <textarea id="description" name="description" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">{{ old('description') }}</textarea>
-                </div>
-
-                <div>
-                    <label for="report" class="block text-gray-700 text-sm font-bold mb-2">Rapport</label>
-                    <textarea id="report" name="report" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:border-blue-500">{{ old('report') }}</textarea>
-                </div>
-            </div>
-
-            <div class="flex gap-4 mt-8">
-                <button type="submit" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">
-                    Créer
-                </button>
-                <a href="{{ route('internships.index') }}" class="bg-gray-400 hover:bg-gray-500 text-white font-bold py-2 px-4 rounded">
-                    Annuler
-                </a>
-            </div>
-        </form>
+        </div>
     </div>
 </div>
 @endsection

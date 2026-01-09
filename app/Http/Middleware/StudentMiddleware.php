@@ -20,9 +20,9 @@ class StudentMiddleware
             return redirect('login');
         }
 
-        // Check if user is student
-        if (!in_array($request->user()->role, ['admin', 'student'])) {
-            abort(403, 'Unauthorized. Student access required.');
+        // Check if user is student (only student, not admin)
+        if ($request->user()->role !== 'student') {
+            abort(403, 'Non autorisé. Accès étudiant requis.');
         }
 
         return $next($request);

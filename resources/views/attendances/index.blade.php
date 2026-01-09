@@ -1,20 +1,20 @@
-@extends('layouts.app')
+@extends('layouts.admin')
+@section('title', 'Gestion de la Présence')
 
 @section('content')
-<div class="container py-5">
-    <div class="row mb-4">
-        <div class="col-md-6">
-            <h1>Gestion de la Présence</h1>
-            <p class="text-muted">
-                Cours: {{ $classSession->course->name }} <br>
-                Date: {{ $classSession->session_date->format('d/m/Y') }} - 
-                {{ $classSession->start_time }} à {{ $classSession->end_time }}
-            </p>
-        </div>
-        <div class="col-md-6 text-end">
-            <a href="{{ route('courses.show', $classSession->course) }}" class="btn btn-secondary">Retour</a>
-        </div>
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h1>Gestion de la Présence</h1>
+        <p class="text-muted">
+            Cours: {{ $classSession->course->name }} <br>
+            Date: {{ $classSession->session_date->format('d/m/Y') }} - 
+            {{ $classSession->start_time }} à {{ $classSession->end_time }}
+        </p>
     </div>
+    <div class="col-md-6 text-end">
+        <a href="{{ route('courses.show', $classSession->course) }}" class="btn btn-secondary"><i class="bi bi-arrow-left"></i> Retour</a>
+    </div>
+</div>
 
     @if($message = Session::get('success'))
         <div class="alert alert-success alert-dismissible fade show" role="alert">

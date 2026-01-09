@@ -1,29 +1,29 @@
-@extends('layouts.app')
+@extends('layouts.admin')
+
+@section('title', 'Gestion des Cours')
 
 @section('content')
-<div class="container py-5">
-    <div class="row mb-4">
-        <div class="col-md-6">
-            <h1>Gestion des Cours</h1>
-        </div>
-        <div class="col-md-6 text-end">
-            @can('create', App\Models\Course::class)
-                <a href="{{ route('courses.create') }}" class="btn btn-primary">
-                    <i class="bi bi-plus"></i> Ajouter un Cours
-                </a>
-            @endcan
-        </div>
+<div class="row mb-4">
+    <div class="col-md-6">
+        <h1>Gestion des Cours</h1>
     </div>
+    <div class="col-md-6 text-end">
+        @can('create', App\Models\Course::class)
+            <a href="{{ route('courses.create') }}" class="btn btn-primary">
+                <i class="bi bi-plus"></i> Ajouter un Cours
+            </a>
+        @endcan
+    </div>
+</div>
+@if($message = Session::get('success'))
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        {{ $message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+@endif
 
-    @if($message = Session::get('success'))
-        <div class="alert alert-success alert-dismissible fade show" role="alert">
-            {{ $message }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-        </div>
-    @endif
-
-    <div class="card">
-        <div class="table-responsive">
+<div class="card">
+    <div class="table-responsive">
             <table class="table table-hover mb-0">
                 <thead class="table-light">
                     <tr>
@@ -71,10 +71,9 @@
                 </tbody>
             </table>
         </div>
-    </div>
+</div>
 
-    <div class="d-flex justify-content-center mt-4">
-        {{ $courses->links() }}
-    </div>
+<div class="d-flex justify-content-center mt-4">
+    {{ $courses->links() }}
 </div>
 @endsection

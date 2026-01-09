@@ -1,109 +1,109 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
 @section('title', 'Dashboard')
 
 @section('content')
-<div class="container-fluid py-4">
-    <!-- Header -->
-    <div class="row mb-4">
-        <div class="col-12">
-            <h1 class="h3 mb-2 text-gray-800">
-                <i class="fas fa-tachometer-alt"></i> Tableau de Bord
-            </h1>
-            <p class="text-muted">Bienvenue dans le système de gestion des étudiants CREFER</p>
-        </div>
+<div class="row mb-4">
+    <div class="col-12">
+        <h1><i class="bi bi-speedometer"></i> Tableau de Bord</h1>
+        <p class="text-muted">Bienvenue dans le système de gestion des étudiants CREFER</p>
     </div>
+</div>
 
-    <!-- Statistics Cards -->
-    <div class="row mb-4">
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-primary shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="text-primary font-weight-bold text-uppercase mb-1">
-                        <i class="fas fa-users"></i> Total Étudiants
+<!-- Statistics Cards -->
+<div class="row mb-4">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-muted small mb-1"><i class="bi bi-people"></i> Total Étudiants</p>
+                        <h4 class="mb-0 text-primary fw-bold">{{ $totalStudents }}</h4>
+                        <div class="text-muted small mt-2">Nombre total d'étudiants inscrits</div>
                     </div>
-                    <div class="h3 mb-0 text-gray-800">{{ $totalStudents }}</div>
-                    <div class="text-muted small mt-2">Nombre total d'étudiants inscrits</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-success shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="text-success font-weight-bold text-uppercase mb-1">
-                        <i class="fas fa-book"></i> Total Cours
-                    </div>
-                    <div class="h3 mb-0 text-gray-800">{{ $totalCourses }}</div>
-                    <div class="text-muted small mt-2">Nombre total de cours</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-warning shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="text-warning font-weight-bold text-uppercase mb-1">
-                        <i class="fas fa-layer-group"></i> Cycles
-                    </div>
-                    <div class="h3 mb-0 text-gray-800">{{ $totalCycles }}</div>
-                    <div class="text-muted small mt-2">Cycles d'études</div>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6 mb-4">
-            <div class="card border-left-info shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="text-info font-weight-bold text-uppercase mb-1">
-                        <i class="fas fa-door-open"></i> Classes
-                    </div>
-                    <div class="h3 mb-0 text-gray-800">{{ $totalClasses }}</div>
-                    <div class="text-muted small mt-2">Nombre de salles</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Metrics Row -->
-    <div class="row mb-4">
-        <div class="col-xl-4 col-md-6 mb-4">
-            <div class="card border-left-success shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="text-success font-weight-bold text-uppercase mb-1">
-                        Taux de Présence
-                    </div>
-                    <div class="h3 mb-0 text-gray-800">{{ $attendanceRate }}%</div>
-                    <div class="progress mt-2" style="height: 20px;">
-                        <div class="progress-bar bg-success" role="progressbar" style="width: {{ $attendanceRate }}%" 
-                             aria-valuenow="{{ $attendanceRate }}" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-muted small mb-1"><i class="bi bi-book"></i> Total Cours</p>
+                        <h4 class="mb-0 text-success fw-bold">{{ $totalCourses }}</h4>
+                        <div class="text-muted small mt-2">Nombre total de cours</div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <div class="col-xl-4 col-md-6 mb-4">
-            <div class="card border-left-danger shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="text-danger font-weight-bold text-uppercase mb-1">
-                        Taux d'Absence
-                    </div>
-                    <div class="h3 mb-0 text-gray-800">{{ $absenteeRate }}%</div>
-                    <div class="progress mt-2" style="height: 20px;">
-                        <div class="progress-bar bg-danger" role="progressbar" style="width: {{ $absenteeRate }}%" 
-                             aria-valuenow="{{ $absenteeRate }}" aria-valuemin="0" aria-valuemax="100"></div>
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-muted small mb-1"><i class="bi bi-layers"></i> Cycles</p>
+                        <h4 class="mb-0 text-warning fw-bold">{{ $totalCycles }}</h4>
+                        <div class="text-muted small mt-2">Cycles d'études</div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
 
-        <div class="col-xl-4 col-md-6 mb-4">
-            <div class="card border-left-info shadow h-100 py-2">
-                <div class="card-body">
-                    <div class="text-info font-weight-bold text-uppercase mb-1">
+    <div class="col-xl-3 col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <p class="text-muted small mb-1"><i class="bi bi-door-closed"></i> Classes</p>
+                        <h4 class="mb-0 text-info fw-bold">{{ $totalClasses }}</h4>
+                        <div class="text-muted small mt-2">Nombre de salles</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Metrics Row -->
+<div class="row mb-4">
+    <div class="col-xl-4 col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-success small mb-1 fw-bold"><i class="bi bi-percent"></i> Taux de Présence</p>
+                <div class="h3 mb-0 text-dark">{{ $attendanceRate }}%</div>
+                <div class="progress mt-2" style="height: 20px;">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: {{ $attendanceRate }}%" 
+                         aria-valuenow="{{ $attendanceRate }}" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4 col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <p class="text-danger small mb-1 fw-bold"><i class="bi bi-x-circle"></i> Taux d'Absence</p>
+                <div class="h3 mb-0 text-dark">{{ $absenteeRate }}%</div>
+                <div class="progress mt-2" style="height: 20px;">
+                    <div class="progress-bar bg-danger" role="progressbar" style="width: {{ $absenteeRate }}%" 
+                         aria-valuenow="{{ $absenteeRate }}" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4 col-md-6 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                    <div class="text-info fw-bold text-uppercase mb-1">
                         Ratio Étudiant/Classe
                     </div>
-                    <div class="h3 mb-0 text-gray-800">{{ $studentToClassRatio }}</div>
+                    <div class="h3 mb-0 text-dark">{{ $studentToClassRatio }}</div>
                     <div class="text-muted small mt-2">Moyenne par classe</div>
                 </div>
             </div>
@@ -115,8 +115,8 @@
         <div class="col-xl-6 mb-4">
             <div class="card shadow mb-4">
                 <div class="card-header py-3 bg-primary">
-                    <h6 class="m-0 font-weight-bold text-white">
-                        <i class="fas fa-chart-bar"></i> Top 5 Salles
+                    <h6 class="m-0 fw-bold text-white">
+                        <i class="bi bi-bar-chart"></i> Top 5 Salles
                     </h6>
                 </div>
                 <div class="card-body">
@@ -126,15 +126,15 @@
                                 <thead class="table-light">
                                     <tr>
                                         <th>Classe</th>
-                                        <th class="text-right">Étudiants</th>
+                                        <th class="text-end">Étudiants</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach($topClasses as $class)
                                         <tr>
                                             <td>{{ $class['name'] }}</td>
-                                            <td class="text-right">
-                                                <span class="badge badge-primary">{{ $class['students'] }}</span>
+                                            <td class="text-end">
+                                                <span class="badge bg-primary">{{ $class['students'] }}</span>
                                             </td>
                                         </tr>
                                     @endforeach
@@ -152,8 +152,8 @@
         <div class="col-xl-6 mb-4">
             <div class="card shadow mb-4">
                 <div class="card-header py-3 bg-success">
-                    <h6 class="m-0 font-weight-bold text-white">
-                        <i class="fas fa-check-circle"></i> Présences par Cours
+                    <h6 class="m-0 fw-bold text-white">
+                        <i class="bi bi-check-circle"></i> Présences par Cours
                     </h6>
                 </div>
                 <div class="card-body">
@@ -174,7 +174,7 @@
                                             <td>{{ $stat['course'] }}</td>
                                             <td class="text-center">{{ $stat['total'] }}</td>
                                             <td class="text-center">
-                                                <span class="badge badge-success">{{ $stat['present'] }}</span>
+                                                <span class="badge bg-success">{{ $stat['present'] }}</span>
                                             </td>
                                             <td class="text-center">
                                                 <small class="text-muted">{{ $stat['rate'] }}%</small>
@@ -197,8 +197,8 @@
         <div class="col-xl-6 mb-4">
             <div class="card shadow mb-4">
                 <div class="card-header py-3 bg-info">
-                    <h6 class="m-0 font-weight-bold text-white">
-                        <i class="fas fa-user-plus"></i> Étudiants Récents
+                    <h6 class="m-0 fw-bold text-white">
+                        <i class="bi bi-person-plus"></i> Étudiants Récents
                     </h6>
                 </div>
                 <div class="card-body">
@@ -213,7 +213,7 @@
                                         </small>
                                     </div>
                                     <p class="mb-1 small text-muted">
-                                        <i class="fas fa-envelope"></i> {{ $student->email }}
+                                        <i class="bi bi-envelope"></i> {{ $student->email }}
                                     </p>
                                 </a>
                             @endforeach
@@ -229,8 +229,8 @@
         <div class="col-xl-6 mb-4">
             <div class="card shadow mb-4">
                 <div class="card-header py-3 bg-warning">
-                    <h6 class="m-0 font-weight-bold text-white">
-                        <i class="fas fa-calendar-alt"></i> Prochaines Classes
+                    <h6 class="m-0 fw-bold text-white">
+                        <i class="bi bi-calendar-event"></i> Prochaines Classes
                     </h6>
                 </div>
                 <div class="card-body">
@@ -245,8 +245,8 @@
                                         </small>
                                     </div>
                                     <p class="mb-1 small text-muted">
-                                        <i class="fas fa-door-open"></i> {{ $session->classroom?->name }} 
-                                        • <i class="fas fa-clock"></i> {{ $session->hour?->time_slot }}
+                                        <i class="bi bi-door-closed"></i> {{ $session->classroom?->name }} 
+                                        • <i class="bi bi-clock"></i> {{ $session->hour?->time_slot }}
                                     </p>
                                 </a>
                             @endforeach
@@ -264,8 +264,8 @@
         <div class="col-12 mb-4">
             <div class="card shadow">
                 <div class="card-header py-3 bg-dark">
-                    <h6 class="m-0 font-weight-bold text-white">
-                        <i class="fas fa-history"></i> Activités Récentes
+                    <h6 class="m-0 fw-bold text-white">
+                        <i class="bi bi-clock-history"></i> Activités Récentes
                     </h6>
                 </div>
                 <div class="card-body">
@@ -277,18 +277,18 @@
                                         <div class="flex-grow-1">
                                             @switch($activity['type'])
                                                 @case('student')
-                                                    <span class="badge badge-primary">
-                                                        <i class="fas fa-user"></i> Étudiant
+                                                    <span class="badge bg-primary">
+                                                        <i class="bi bi-person"></i> Étudiant
                                                     </span>
                                                     @break
                                                 @case('attendance')
-                                                    <span class="badge badge-success">
-                                                        <i class="fas fa-check"></i> Présence
+                                                    <span class="badge bg-success">
+                                                        <i class="bi bi-check"></i> Présence
                                                     </span>
                                                     @break
                                                 @case('event')
-                                                    <span class="badge badge-warning">
-                                                        <i class="fas fa-bell"></i> Événement
+                                                    <span class="badge bg-warning text-dark">
+                                                        <i class="bi bi-bell"></i> Événement
                                                     </span>
                                                     @break
                                             @endswitch
@@ -314,8 +314,8 @@
         <div class="col-12 mb-4">
             <div class="card shadow">
                 <div class="card-header py-3 bg-secondary">
-                    <h6 class="m-0 font-weight-bold text-white">
-                        <i class="fas fa-users-class"></i> Distribution Étudiants par Classe
+                    <h6 class="m-0 fw-bold text-white">
+                        <i class="bi bi-people-fill"></i> Distribution Étudiants par Classe
                     </h6>
                 </div>
                 <div class="card-body">
@@ -325,7 +325,7 @@
                                 <thead class="table-light">
                                     <tr>
                                         <th>Classe</th>
-                                        <th class="text-right">Nombre d'Étudiants</th>
+                                        <th class="text-end">Nombre d'Étudiants</th>
                                         <th class="text-center">Progression</th>
                                     </tr>
                                 </thead>
@@ -337,7 +337,7 @@
                                                     {{ $item['classroom'] }}
                                                 </a>
                                             </td>
-                                            <td class="text-right font-weight-bold">{{ $item['total'] }}</td>
+                                            <td class="text-end fw-bold">{{ $item['total'] }}</td>
                                             <td>
                                                 <div class="progress" style="height: 25px;">
                                                     <div class="progress-bar bg-info" role="progressbar" 
